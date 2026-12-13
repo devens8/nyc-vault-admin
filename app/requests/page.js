@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { displayName, fmtDate } from "@/lib/data";
 import { StatusTag, fmtMs } from "@/app/components/LogBits";
+import ClickableRow from "@/app/components/ClickableRow";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Generation requests" };
@@ -97,7 +98,7 @@ export default async function RequestsPage({ searchParams }) {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.id}>
+              <ClickableRow key={r.id} href={`/requests/${r.id}`}>
                 <td className="nowrap">
                   <Link href={`/requests/${r.id}`} className="row-link">
                     {fmtDate(r.created_at)}
@@ -135,7 +136,7 @@ export default async function RequestsPage({ searchParams }) {
                 </td>
                 <td className="num">{callCount.get(r.id) ?? 0}</td>
                 <td className="num">{fmtMs(r.duration_ms)}</td>
-              </tr>
+              </ClickableRow>
             ))}
             {rows.length === 0 && (
               <tr>

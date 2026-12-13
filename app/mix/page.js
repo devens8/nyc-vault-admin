@@ -4,7 +4,7 @@ import { fmtDate } from "@/lib/data";
 import MixForm from "./MixForm";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Prompt chain mix" };
+export const metadata = { title: "Chain mix" };
 
 // READ/UPDATE: how often each chain is picked for a new generation.
 export default async function MixPage() {
@@ -24,12 +24,11 @@ export default async function MixPage() {
   return (
     <main className="page">
       <header className="page-header">
-        <h1>Prompt chain mix</h1>
+        <h1>Chain mix</h1>
         <p className="subtitle">
-          Each new generation picks a <Link href="/chains" className="plain-link">prompt chain</Link>{" "}
-          at random, weighted by these numbers. Use it to A/B test chains, then
-          compare them on the <Link href="/requests" className="plain-link">requests</Link> page.
-          {lastUpdate && <> Last changed {fmtDate(lastUpdate)}.</>}
+          Choose how often each <Link href="/chains" className="plain-link">prompt chain</Link> writes
+          a new spot. Changes apply to the very next spot someone generates.
+          {lastUpdate && <> Last saved {fmtDate(lastUpdate)}.</>}
         </p>
       </header>
       <MixForm chains={rows} />

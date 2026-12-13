@@ -1,4 +1,4 @@
-import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { DM_Sans, Fraunces, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import AdminNav from "./components/AdminNav";
 import AdminSidebar from "./components/AdminSidebar";
@@ -9,9 +9,16 @@ const mono = IBM_Plex_Mono({
   variable: "--font-mono",
 });
 
-const sans = Inter({
+// Same type as the Little Spots app: DM Sans for the UI, Fraunces for the wordmark.
+const sans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+const display = Fraunces({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--font-display",
 });
 
 export const metadata = {
@@ -23,7 +30,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${mono.variable} ${sans.variable}`}>
+      <body className={`${mono.variable} ${sans.variable} ${display.variable}`}>
         <AdminNav />
         <div className="shell">
           <AdminSidebar />

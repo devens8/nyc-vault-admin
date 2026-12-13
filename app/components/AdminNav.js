@@ -10,11 +10,8 @@ export default async function AdminNav() {
     <header className="nav">
       <div className="nav-top">
         <Link href="/" className="nav-brand">
-          <span className="nav-lock" aria-hidden="true">⬡</span>
-          <span className="nav-wordmark">
-            LITTLE<span className="nav-dot">·</span>SPOTS
-          </span>
-          <span className="nav-badge">ADMIN</span>
+          <span className="nav-wordmark">Little Spots NYC</span>
+          <span className="nav-badge">ADMIN CONSOLE</span>
         </Link>
 
         {user && (
